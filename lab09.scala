@@ -74,7 +74,7 @@ def describeShapes(shapes: List[Shape]): Unit = {
   def loop(remaining: List[Shape]): Unit = {
     remaining match
       case Nil => ()
-      case head :: tail => {
+      case head :: tail => 
         println(head.description)
         println(f"The area of this shape is: ${head.area}%.2f")
         head match
@@ -82,7 +82,6 @@ def describeShapes(shapes: List[Shape]): Unit = {
           case _ => ()
         println()
         loop(tail)
-      }
   }
 
   loop(shapes)
@@ -94,11 +93,10 @@ def countTriangles(shapes: List[Shape]): Int = {
   def loop(remaining: List[Shape], count: Int): Int = {
     remaining match
       case Nil => count
-      case head :: tail => {
+      case head :: tail => 
         head match
           case _: Triangle => loop(tail, count + 1)
           case _ => loop(tail, count)
-      }
   }
 
   loop(shapes, 0)
