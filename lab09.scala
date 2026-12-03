@@ -123,7 +123,7 @@ def main(): Unit = {
     List(firstCircle, firstRectangle, firstTriangle, secondTriangle, thirdTriangle)
   val secondListOfShapes: List[Shape] = List(secondCircle, secondRectangle)
   val thirdListOfShapes: List[Shape] = List(firstCircle, secondRectangle, thirdTriangle)
-
+  
   describeShapes(firstListOfShapes)
   describeShapes(secondListOfShapes)
   describeShapes(thirdListOfShapes)
@@ -131,10 +131,10 @@ def main(): Unit = {
   // If there is an empty list, nothing is printed on the console
   describeShapes(List())
 
-  println(s"The number of triangles in the first list is: " + countTriangles(firstListOfShapes))
-  println(s"The number of triangles in the second list is: " + countTriangles(secondListOfShapes))
-  println(s"The number of triangles in the third list is: " + countTriangles(thirdListOfShapes))
-  println(s"The number of triangles in an empty list is: " + countTriangles(List()))
+  println(s"The number of triangles in the first list is: ${countTriangles(firstListOfShapes)}")
+  println(s"The number of triangles in the second list is: ${countTriangles(secondListOfShapes)}")
+  println(s"The number of triangles in the third list is: ${countTriangles(thirdListOfShapes)}")
+  println(s"The number of triangles in an empty list is: ${countTriangles(List())}")
 
   println("\nBefore scaling:")
   println(firstCircle.description)
