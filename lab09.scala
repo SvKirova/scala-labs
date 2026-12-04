@@ -102,6 +102,24 @@ def countTriangles(shapes: List[Shape]): Int = {
   loop(shapes, 0)
 }
 
+// Exercise 3
+def scaledAreas(shapes: List[Shape], factor: Double): List[Double] = {
+  @annotation.tailrec
+  def loop(remaining: List[Shape], areas: List[Double]): List[Double] = {
+    remaining match
+      case Nil => areas
+      case head :: tail =>
+        head match
+          case s: Scalable =>
+            s.scale(factor)
+            loop(tail, areas :+ s.area)
+          case _ =>
+            loop(tail, areas)
+  }
+
+  loop(shapes, List())
+}
+
 @main
 def main(): Unit = {
   val firstCircle: Circle = new Circle(5)
@@ -153,5 +171,11 @@ def main(): Unit = {
   println(f"The area of the rectangle after scaling is: ${firstRectangle.area}%.2f")
   println(firstTriangle.description)
   println(f"The area of the triangle after scaling is: ${firstTriangle.area}%.2f")
+
+  val thirdCircle: Circle = new Circle(5)
+  val thirdRectangle: Rectangle = new Rectangle(4,6)
+  val fourthTriangle: Triangle = new Triangle(4, 5)
+  val fourthListOfShapes = List(thirdCircle, thirdRectangle, fourthTriangle)
+  println(s"The areas of the shapes from the fourth list after scaling are: ${scaledAreas(fourthListOfShapes, 5)}")
 }
 
